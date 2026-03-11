@@ -3,44 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://pyscript.net/releases/2025.7.3/core.css">
-<script type="module" src="https://pyscript.net/releases/2025.7.3/core.js"></script>
-    <title>3Q ICT SW#2</title>
+    <title>Team Checker</title>
+        <link rel="stylesheet" href="https://pyscript.net/releases/2025.7.3/core.css">
+        <link rel="stylesheet" href="style.css">
+        <style>
+            .site-nav{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+            .nav-links a{margin-left:12px;text-decoration:none;color:inherit}
+        </style>
+        <script type="module" src="https://pyscript.net/releases/2025.7.3/core.js"></script>
 </head>
 <body>
-    <form>
-        <h1>JHS Intramurals Registration Form</h1>
-        <label>Are you done with the online registration?</label>
-<br>
-        <input type="text" id="register" placeholder="yes or no">
-<br>
-<br>
-        <label>Do you have a medical certificate?</label><br>
-        <input type="text" id="input1" placeholder="yes or no">
-<br>
-<br>
-       <label>What is your Grade?</label>
-<br>
-       <select id="gradensec" class="form-select">
-            <option value="seven">7</option> 
-            <option value="eight">8</option> 
-            <option value="nine">9</option> 
-            <option value="ten">10</option> 
-        </select>
-<br>
-<br>
-     <label>What is your Section?</label><br>
-       <select id="gradensec" class="form-select">
-            <option value="seven">Emerald</option> 
-            <option value="eight">Ruby</option> 
-            <option value="nine">Sapphire</option> 
-            <option value="ten">Topaz</option> 
-        </select>
-<br>
-<br>
-    <input type="button" py-click="student_registration" value="Sign Up">
-    </form> 
-    <div id="output"></div>
-    <py-script src="main.py"></py-script>
+    <nav class="site-nav" role="navigation">
+        <div class="brand"><a href="index.html">Intramurals</a></div>
+        <button class="nav-toggle" aria-expanded="false" aria-label="Open menu"><span class="hamburger"></span></button>
+        <div class="nav-links">
+            <a href="signup.html">Sign Up</a>
+            <a href="teamchecker.html">Team Checker</a>
+            <a href="players.html">Players</a>
+        </div>
+    </nav>
+    <h1>Intramurals SY 2025-2026</h1>
+
+    <div class="card">
+        <h2>Team Checker</h2>
+<form>
+    <label>Are you done with online registration?</label><br>
+    <select id="requirement1">
+        <option value="">Select</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+    </select><br><br>
+
+    <label>Do you have a medical certificate?</label><br>
+    <select id="requirement2">
+        <option value="">Select</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+    </select><br><br>
+
+    <label>Grade:</label><br>
+    <select id="grade">
+        <option value="">Select grade</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+        <option value="10">10</option>
+    </select><br><br>
+
+    <label>Section:</label>
+    <select id="section">
+        <option value="">Select section</option>
+        <option value="Ruby">Ruby</option>
+        <option value="Emerald">Emerald</option>
+        <option value="Sapphire">Sapphire</option>
+        <option value="Topaz">Topaz</option>
+    </select>
+
+    <div class="center">
+        <input class="btn" type="button" value="Check Team" py-click="team_checker_form">
+    </div>
+
+        </form>
+        <p id="teamchecker_output" class="muted"></p>
+         <div id="footer">
+       <center><p><a href= "https://agozum-9e.github.io/3Q_PROJ_COLLAB_GOZUM-IBAY/signup.html" target="_blank"> <em>Juanico Ibay & Ashley Gozum| 10-Emerald</em><a/></p></center>
+    </div> 
+    </div>
+    
+        <py-script src="main.py"></py-script>
+      
 </body>
 </html>
+
+
